@@ -2,32 +2,44 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === 'applyMode') {
     try {
       const modePrompt = request.prompt;
-      const textareas = document.querySelectorAll('textarea, [contenteditable="true"]');
+      const textareas = document.querySelectorAll(
+        'textarea, [contenteditable="true"], [role="textbox"]'
+      );
       let injected = false;
 
       for (let textarea of textareas) {
-        if (textarea.offsetParent !== null) {
-          const fullPrompt = `${modePrompt}\n\n---\n\nPlease keep this behavior mode active for our conversation.`;
-
-          if (textarea.tagName === 'TEXTAREA') {
-            textarea.value = fullPrompt;
-            textarea.dispatchEvent(new Event('input', { bubbles: true }));
-            textarea.dispatchEvent(new Event('change', { bubbles: true }));
-          } else {
-            textarea.innerText = fullPrompt;
-            textarea.textContent = fullPrompt;
-            textarea.dispatchEvent(new Event('input', { bubbles: true }));
-          }
-
-          injected = true;
-          break;
+        // Only visible, editable, empty-or-short inputs: hidden elements,
+        // disabled composers, and inputs already holding a drafted message
+        // must never be overwritten.
+        if (textarea.offsetParent === null) continue;
+        if (
+          textarea.disabled ||
+          textarea.getAttribute('aria-disabled') === 'true'
+        ) {
+          continue;
         }
+        if (textarea.innerText?.length >= 100) continue;
+
+        const fullPrompt = `${modePrompt}\n\n---\n\nPlease keep this behavior mode active for our conversation.`;
+
+        if (textarea.tagName === 'TEXTAREA') {
+          textarea.value = fullPrompt;
+          textarea.dispatchEvent(new Event('input', { bubbles: true }));
+          textarea.dispatchEvent(new Event('change', { bubbles: true }));
+        } else {
+          textarea.innerText = fullPrompt;
+          textarea.textContent = fullPrompt;
+          textarea.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+
+        injected = true;
+        break;
       }
 
       if (injected) {
-        sendResponse({ success: true, message: 'Mode injected into input' });
+        sendResponse({ success: true, message: 'Mode injected into Claude' });
       } else {
-        throw new Error('Could not find input field');
+        throw new Error('Could not find an editable input field');
       }
     } catch (err) {
       sendResponse({ success: false, error: err.message });
