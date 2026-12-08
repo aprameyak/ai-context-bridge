@@ -31,28 +31,54 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://chat.openai.com/*", "https://chatgpt.com/*"],
-      "js": ["content/chatgpt.js"],
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "content/shared.js",
+        "content/chatgpt.js"
+      ],
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://claude.ai/*"],
-      "js": ["content/claude.js"],
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "content/shared.js",
+        "content/claude.js"
+      ],
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://gemini.google.com/*"],
-      "js": ["content/gemini.js"],
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "content/shared.js",
+        "content/gemini.js"
+      ],
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://www.perplexity.ai/*"],
-      "js": ["content/perplexity.js"],
+      "matches": [
+        "https://www.perplexity.ai/*"
+      ],
+      "js": [
+        "content/shared.js",
+        "content/perplexity.js"
+      ],
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://www.deepseek.com/*"],
-      "js": ["content/deepseek.js"],
+      "matches": [
+        "https://www.deepseek.com/*"
+      ],
+      "js": [
+        "content/shared.js",
+        "content/deepseek.js"
+      ],
       "run_at": "document_idle"
     }
   ],
