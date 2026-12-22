@@ -27,6 +27,8 @@ Clicking "Extract Conversation" on a ChatGPT tab copies text in this shape:
 
 ## Getting started
 
+Prerequisites: Google Chrome, Git, and Bash (for the icon-generation script below). The script also uses ImageMagick (`convert`) to create the icon PNGs, so install ImageMagick before running it.
+
 The repo does not include the icon PNGs that `manifest.json` references, and Chrome will refuse to load the extension without them. Generate them first with ImageMagick:
 
 ```bash
@@ -39,9 +41,11 @@ Then load it:
 
 1. Open `chrome://extensions/` and turn on Developer mode.
 2. Click "Load unpacked" and select the repo folder.
-3. Open a supported chat, click the extension icon, and click "Extract Conversation".
+3. Verify it works: open a supported chat (for example ChatGPT), click the extension icon, confirm the popup names the detected provider, click "Extract Conversation", then paste into another chat and check the copied Markdown.
 
 There is no build step, package manager, or test suite.
+
+If the popup buttons stay disabled or extraction fails, open the browser console on the chat page and the extension's service-worker console from `chrome://extensions/`, and include any errors when reporting the problem.
 
 ## How it works
 
