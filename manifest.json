@@ -15,7 +15,8 @@
     "https://claude.ai/*",
     "https://gemini.google.com/*",
     "https://www.perplexity.ai/*",
-    "https://www.deepseek.com/*"
+    "https://www.deepseek.com/*",
+    "https://chat.deepseek.com/*"
   ],
   "action": {
     "default_popup": "popup.html",
@@ -73,7 +74,8 @@
     },
     {
       "matches": [
-        "https://www.deepseek.com/*"
+        "https://www.deepseek.com/*",
+        "https://chat.deepseek.com/*"
       ],
       "js": [
         "content/shared.js",
