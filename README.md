@@ -57,7 +57,7 @@ If the popup buttons stay disabled or extraction fails, open the browser console
 ## Limitations
 
 - Selectors are tied to each site's current markup and break when a provider changes its DOM. Only messages already rendered on the page are captured.
-- The DeepSeek and Perplexity scripts match only `https://www.deepseek.com/*` and `https://www.perplexity.ai/*`. DeepSeek's chat app runs on `chat.deepseek.com`, so extraction there will not work until the manifest is updated.
+- The Perplexity script matches only `https://www.perplexity.ai/*`.
 
 ## Contributing
 
