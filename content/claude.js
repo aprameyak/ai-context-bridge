@@ -7,5 +7,5 @@ registerApplyMode('Claude');
 registerExtract(
   'Claude',
   () => document.querySelectorAll('[data-testid*="message"], [class*="message"]'),
-  (text) => !text.includes('Claude')
+  (text) => !/^Claude (can|may) make mistakes/i.test(text)
 );
