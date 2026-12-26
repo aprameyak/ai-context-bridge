@@ -58,6 +58,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (provider !== 'Unknown') {
       extractBtn.disabled = false;
       document.getElementById('applyModeBtn').disabled = false;
+    } else {
+      providerEl.textContent = 'Unsupported site. Open ChatGPT, Claude, Gemini, Perplexity or DeepSeek.';
+      providerEl.classList.replace('detected', 'error');
     }
 
     const getSelectedMode = () => {
