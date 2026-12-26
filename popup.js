@@ -15,6 +15,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   const previewEl = document.getElementById('preview');
   const modeSelect = document.getElementById('modeSelect');
   
+  const showPreview = (heading, detail) => {
+    const p = document.createElement('p');
+    const strong = document.createElement('strong');
+    const small = document.createElement('small');
+    strong.textContent = heading;
+    small.textContent = detail;
+    small.style.display = 'block';
+    p.append(strong, small);
+    previewEl.replaceChildren(p);
+  };
+
   try {
     // Get current tab
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -73,7 +84,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           await navigator.clipboard.writeText(content);
 
           const lines = content.split('\n').slice(0, 4).join('\n');
-          previewEl.innerHTML = `<p><strong>✓ Copied with mode "${modeSelect.options[modeSelect.selectedIndex].text}"</strong></p><p><small>${lines}...</small></p>`;
+          showPreview(`✓ Copied with mode "${modeSelect.options[modeSelect.selectedIndex].text}"`, `${lines}...`);
           previewEl.style.display = 'block';
 
           extractBtn.textContent = 'Copied! ✓';
@@ -111,7 +122,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           prompt: modePrompt
         });
 
-        previewEl.innerHTML = `<p><strong>✓ Mode applied!</strong> ${modeSelect.options[modeSelect.selectedIndex].text}</p>`;
+        showPreview('✓ Mode applied!', modeSelect.options[modeSelect.selectedIndex].text);
         previewEl.style.display = 'block';
 
         applyModeBtn.textContent = 'Mode Applied! ✓';
@@ -120,7 +131,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           applyModeBtn.disabled = false;
         }, 2000);
       } catch (err) {
-        previewEl.innerHTML = `<p style="color: #ef4444;"><strong>Error:</strong> ${err.message}</p>`;
+        showPreview('Error:', err.message);
+        previewEl.firstChild.style.color = '#ef4444';
         previewEl.style.display = 'block';
         applyModeBtn.textContent = 'Apply Mode to This Chat';
         applyModeBtn.disabled = false;
