@@ -59,6 +59,17 @@ If the popup buttons stay disabled or extraction fails, open the browser console
 - Selectors are tied to each site's current markup and break when a provider changes its DOM. Only messages already rendered on the page are captured.
 - The Perplexity script matches only `https://www.perplexity.ai/*`.
 
+## Check Markdown extraction locally
+
+Run `node --test tests/markdown.test.cjs` from the repository root with Node.js
+20 or newer. No packages, browser, or accounts are needed. The tests load each
+provider's content scripts in manifest order, supply synthetic message elements,
+and check the exact Markdown heading, separators, and timestamp footer. A fixed
+local timestamp keeps the checks independent of your locale and time zone.
+
+These fixtures check the expected selectors, not the live sites. If a selector
+changes, verify it in the extension and update its matching fixture.
+
 ## Contributing
 
 Issues and pull requests are welcome. Test changes by reloading the unpacked extension on each provider you touched.
